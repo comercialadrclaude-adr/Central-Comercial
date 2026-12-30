@@ -44,6 +44,12 @@ botao.onclick = () => PastaCentral.conectar();
 
 `pronto` é chamado de novo quando a pasta é trocada em outra aba. A pasta fica no IndexedDB `aguas_central_pasta`, loja `pasta`, chave `raiz`, o mesmo lugar que o painel **Corte e Religação** já usa.
 
+## Prévia dos sites
+
+Ao escolher um link, o espaço da direita mostra uma imagem da página inicial com **dados fictícios**. O painel só abre, e só lê a pasta, quando alguém clica em **Abrir site**.
+
+As imagens ficam em `previas/`, com o nome do repositório em minúsculas: `https://comercialadrclaude-adr.github.io/SAC/` usa `previas/sac.webp`. Para sites de fora, use o domínio, como `previas/www.exemplo.com.br.webp`. Tamanho sugerido: 1200 x 1120. Sem imagem, aparece um cartão com o nome e o botão de abrir. Não use prints com dados reais: o repositório é público.
+
 ## Compartilhar
 
 O botão **Compartilhar** copia o endereço do site e o link da linha `Pasta:`. Cada pessoa abre o link, clica em "Adicionar atalho ao OneDrive" e conecta a pasta uma vez, no Chrome ou no Edge.
@@ -55,6 +61,7 @@ O botão **Compartilhar** copia o endereço do site e o link da linha `Pasta:`. 
 | `index.html` | o portal |
 | `pasta-central.js` | conexão de pasta dividida com os outros painéis |
 | `links.txt` | lista de links |
+| `previas/` | imagens de exemplo dos sites, com dados fictícios |
 | `laboratorio.html` | testes e ajustes da rolagem |
 | `rolagem.json` | ajuste da rolagem que vale para todos |
 

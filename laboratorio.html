@@ -36,9 +36,16 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .busca input{width:100%;height:40px;border:1.5px solid var(--linha);border-radius:20px;padding:0 14px 0 38px;background:#fff}
 .busca input::placeholder{color:#5f6bb0}
 .busca input:focus{outline:0;border-color:var(--azul)}
-.chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),#0000);padding-right:26px!important;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px}
+.trilho{position:relative;flex:1;min-width:0}
+.chips{--e:0px;--d:0px;-webkit-mask-image:linear-gradient(90deg,#0000 calc(var(--e)*.55),#000 var(--e),#000 calc(100% - var(--d)),#0000 calc(100% - var(--d)*.55));mask-image:linear-gradient(90deg,#0000 calc(var(--e)*.55),#000 var(--e),#000 calc(100% - var(--d)),#0000 calc(100% - var(--d)*.55));display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;overscroll-behavior-x:contain}
+.chips.puxa{cursor:grabbing;user-select:none}.chips.puxa .chip{pointer-events:none}
+.trilho.tem-e .chips{--e:58px}.trilho.tem-d .chips{--d:58px}
+.rola{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--azul);background:var(--suave);font-size:17px;z-index:1;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s,background .18s}
+.rola:hover{background:var(--claro)}
+.rola-e{left:0}.rola-d{right:0}.rola-e svg{transform:rotate(90deg)}.rola-d svg{transform:rotate(-90deg)}
+.tem-e .rola-e,.tem-d .rola-d{opacity:1;visibility:visible}
 .chips::-webkit-scrollbar{display:none}
-.chip{height:34px;padding:0 13px;border-radius:17px;font-size:13.5px;font-weight:500;color:var(--texto2);white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background .18s}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:17px;font-size:13.5px;font-weight:500;color:var(--texto2);white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background .18s}
 .chip:hover{background:var(--suave)}
 .chip[aria-pressed=true]{background:var(--claro);color:var(--marinho);font-weight:600}
 
@@ -180,7 +187,7 @@ dialog::backdrop{background:#171a9b80}
 @media (max-width:860px){
  body{overflow:auto}.app{display:block;height:auto}
  .nav{height:780px}.dial{touch-action:pan-y}.deco-e{display:none}.dial.mob .no.centro .rot{opacity:1;transform:translate(14px,-50%)}.previa{height:82vh;min-height:480px;padding:22px 14px}
- .topo,.filtros{padding-left:16px;padding-right:16px}.filtros{flex-wrap:wrap}.busca{flex:1 1 100%}.chips{width:100%}
+ .topo,.filtros{padding-left:16px;padding-right:16px}.filtros{flex-wrap:wrap}.busca{flex:1 1 100%}.trilho{flex:1 1 100%}
  .lin{grid-template-columns:1fr}.barra .bt .tx{display:none}.giro{right:8px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -239,7 +246,11 @@ dialog::backdrop{background:#171a9b80}
  </header>
  <div class="filtros">
   <div class="busca"><svg class="i" data-i="search"></svg><input id="busca" type="search" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off"></div>
-  <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+  <div class="trilho" id="trilho">
+   <button class="rola rola-e" id="rolaE" tabindex="-1" aria-hidden="true" title="Filtros anteriores"><svg class="i" data-i="chevron-down"></svg></button>
+   <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+   <button class="rola rola-d" id="rolaD" tabindex="-1" aria-hidden="true" title="Mais filtros"><svg class="i" data-i="chevron-down"></svg></button>
+  </div>
  </div>
  <div class="dial" id="dial">
   <svg id="fundoHub" aria-hidden="true"></svg><svg id="linhas" aria-hidden="true"></svg>
@@ -463,10 +474,26 @@ $('#gCima').onclick=()=>gira(-1);$('#gBaixo').onclick=()=>gira(1);
 
 /* ---------- filtros ---------- */
 function chips(){const cats=[...new Set(links.map(l=>l.categoria))].sort((a,b)=>a.localeCompare(b,'pt'));if(filtro.startsWith('c:')&&!cats.includes(filtro.slice(2)))filtro='*';
- $('#chips').innerHTML=[['*','Todos'],['fav',svg('star')+'Favoritos'],...cats.map(c=>['c:'+c,esc(c)])].map(([v,t])=>`<button class="chip" data-f="${esc(v)}" aria-pressed="${v===filtro}">${t}</button>`).join('')}
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filtro=b.dataset.f;tudo();[...document.querySelectorAll('.chip')].find(c=>c.dataset.f===filtro)?.focus()};
-$('#busca').oninput=e=>{termo=e.target.value;tudo()};
-$('#busca').onkeydown=e=>{if(e.key==='Enter'&&acha(centro))vai(centro);if(e.key==='Escape'){termo=e.target.value='';tudo()}};
+ /* só refaz os botões quando as categorias mudam: assim a posição da barra e o foco ficam */
+ const lista=[['*','Todos'],['fav',svg('star')+'Favoritos'],...cats.map(c=>['c:'+c,esc(c)])],k=JSON.stringify(cats),mudou=filtro!==chips.f;
+ if(k!==chips.k){chips.k=k;$('#chips').innerHTML=lista.map(([v,t])=>`<button class="chip" data-f="${esc(v)}">${t}</button>`).join('')}
+ for(const b of $('#chips').children){const on=b.dataset.f===filtro;b.setAttribute('aria-pressed',on);if(on&&mudou)centraChip(b)}
+ chips.f=filtro;pontas()}
+/* barra de filtros: setas, roda do mouse, arrasto e filtro escolhido no meio */
+function pontas(){const c=$('#chips'),t=$('#trilho'),m=c.scrollWidth-c.clientWidth;t.classList.toggle('tem-e',c.scrollLeft>2);t.classList.toggle('tem-d',c.scrollLeft<m-2)}
+function rolaChips(x){$('#chips').scrollTo({left:x,behavior:reduz.matches?'auto':'smooth'})}
+function centraChip(b){const c=$('#chips');rolaChips(c.scrollLeft+b.getBoundingClientRect().left-c.getBoundingClientRect().left-(c.clientWidth-b.offsetWidth)/2)}
+{const c=$('#chips');let px=null,ini=0,arrastou=false;
+ c.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filtro=b.dataset.f;tudo();centraChip(b)};
+ c.addEventListener('click',e=>{if(arrastou){arrastou=false;e.stopPropagation();e.preventDefault()}},true);
+ c.addEventListener('scroll',pontas,{passive:true});new ResizeObserver(pontas).observe(c);document.fonts?.ready.then(pontas);
+ c.addEventListener('focusin',e=>{if(e.target.matches('.chip:focus-visible'))centraChip(e.target)});
+ c.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||c.scrollWidth<=c.clientWidth)return;e.preventDefault();c.scrollLeft+=e.deltaY*(e.deltaMode===1?32:1)},{passive:false});
+ /* no toque, a rolagem é a do próprio navegador */
+ c.addEventListener('pointerdown',e=>{arrastou=false;if(e.pointerType!=='mouse'||e.button)return;px=e.clientX;ini=c.scrollLeft});
+ addEventListener('pointermove',e=>{if(px===null)return;const d=e.clientX-px;if(!arrastou&&Math.abs(d)<6)return;arrastou=true;c.classList.add('puxa');c.scrollLeft=ini-d});
+ const solta=()=>{if(px===null)return;px=null;c.classList.remove('puxa');setTimeout(()=>arrastou=false)};addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
+ $('#rolaE').onclick=()=>rolaChips(c.scrollLeft-c.clientWidth*.7);$('#rolaD').onclick=()=>rolaChips(c.scrollLeft+c.clientWidth*.7)}
 function limpaFiltros(){filtro='*';termo='';$('#busca').value='';tudo()}
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,textarea,dialog')){e.preventDefault();$('#busca').focus()}});
 function tudo(){olhando=null;chips();montaItens();const n=links.length;$('#conta').textContent=n?(n===1?'1 link':n+' links'):'nenhum link';desenha();faixa()}
