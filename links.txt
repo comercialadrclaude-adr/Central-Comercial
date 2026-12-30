@@ -1,0 +1,18 @@
+# Links da Central Comercial
+# Nome | Endereço | Categoria | Descrição | Ícone | Cor
+# Depois de "Pasta:", cole o link da pasta compartilhada da equipe
+Pasta:
+
+Painel Executivo Interior | https://comercialadrclaude-adr.github.io/painel-executivo/ | Comercial | Painel executivo da Superintendência Interior | chart-column | azul
+Book Executivo DRE | https://comercialadrclaude-adr.github.io/DRE-Comercial/ | Comercial | DRE comercial | chart-pie | marinho
+Metas 2026 | https://comercialadrclaude-adr.github.io/Metas-2026/ | Comercial | Metas 2026 por cargo | target | laranja
+Arrecadação Diária | https://comercialadrclaude-adr.github.io/Painel-Arrecada-o/ | Arrecadação | Arrecadação diária e duplicidade de descontos | banknote | turquesa
+Negociação | https://comercialadrclaude-adr.github.io/negocia-o/ | Arrecadação | Negociações do Interior | hand-coins | roxo
+Prévia Interior | https://comercialadrclaude-adr.github.io/Painel-de-Pr-via-Interior/ | Faturamento | Análise de faturamento, água e esgoto | receipt | azul medio
+Prévia Leste | https://comercialadrclaude-adr.github.io/Painel-de-Pr-via-leste/ | Faturamento | Análise de faturamento, água e esgoto | receipt | rosa
+Corte e Religação | https://comercialadrclaude-adr.github.io/-an-lise-de-corte-e-religa-o/ | Operação | Análise de corte e religação | wrench | laranja
+Pós-Corte | https://comercialadrclaude-adr.github.io/pos-corte/ | Operação | Acompanhamento do pós-corte no Interior | wrench | azul
+Produtividade de Esgoto | https://comercialadrclaude-adr.github.io/Produtividade-de-Esgoto/ | Operação | Produtividade de esgoto | waves | turquesa
+Extensões de Rede R4 | https://comercialadrclaude-adr.github.io/portifolio/ | Operação | Extensões, projetos e cadastro da rede | network | marinho
+Cadastro e Venda | https://comercialadrclaude-adr.github.io/cadastro-venda/ | Cadastro | Cadastro e venda no Interior | id-card | azul medio
+SAC | https://comercialadrclaude-adr.github.io/SAC/ | Atendimento | Indicadores do SAC | headset | rosa
