@@ -48,7 +48,7 @@ botao.onclick = () => PastaCentral.conectar();
 
 Ao escolher um link, o espaço da direita mostra uma imagem da página inicial com **dados fictícios**. O painel só abre, e só lê a pasta, quando alguém clica em **Abrir site**.
 
-As imagens ficam em `previas/`, com o nome do repositório em minúsculas: `https://comercialadrclaude-adr.github.io/SAC/` usa `previas/sac.webp`. Para sites de fora, use o domínio, como `previas/www.exemplo.com.br.webp`. Tamanho sugerido: 1200 x 1120. Sem imagem, aparece um cartão com o nome e o botão de abrir. Não use prints com dados reais: o repositório é público.
+As imagens ficam em `previas/`, com o nome do repositório em minúsculas: `https://comercialadrclaude-adr.github.io/SAC/` usa `previas/sac.webp`. Para sites de fora, use o domínio, como `previas/www.exemplo.com.br.webp`. Tamanho sugerido: 1200 x 1120. Ao trocar uma imagem, aumente `VPREVIA` no `index.html`. Sem imagem, aparece um cartão com o nome e o botão de abrir. Não use prints com dados reais: o repositório é público.
 
 ## Compartilhar
 

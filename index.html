@@ -469,7 +469,8 @@ function tudo(){olhando=null;chips();montaItens();const n=links.length;$('#conta
 /* ---------- prévia ---------- */
 /* A prévia é só uma imagem com dados fictícios: o painel não é aberto nem lê a pasta aqui.
    A imagem fica em previas/<repositório>.webp (ou previas/<domínio>.webp para sites de fora), em minúsculas. */
-const imagemDe=l=>{const u=new URL(l.url),n=u.hostname==='comercialadrclaude-adr.github.io'?u.pathname.split('/')[1]:u.hostname;return'previas/'+encodeURIComponent((n||'inicio').toLowerCase())+'.webp'};
+const VPREVIA=2; /* aumente ao trocar as imagens, para o navegador não mostrar as antigas */
+const imagemDe=l=>{const u=new URL(l.url),n=u.hostname==='comercialadrclaude-adr.github.io'?u.pathname.split('/')[1]:u.hostname;return'previas/'+encodeURIComponent((n||'inicio').toLowerCase())+'.webp?v='+VPREVIA};
 let pvId=null,pvN=0;
 const BOLHA='<svg viewBox="0 0 148 132" aria-hidden="true"><path d="M30 24C52-4 92 6 112 20s40 34 30 66-46 26-70 38S14 122 6 88 14 44 30 24z" fill="var(--c)"/><path d="M128 8c8-2 16 2 18 12-8-1-14-2-18-6-2-2-2-5 0-6z" fill="#15D7C4"/></svg>';
 function alternativa(l,txt){$('#quadro').className='quadro';$('#quadro').innerHTML=`<div class="alt" style="${vars(l.cor)}"><div class="bolha">${BOLHA}${svg(l.icone)}</div><h3>${esc(l.nome)}</h3>${l.descricao?`<p>${esc(l.descricao)}</p>`:''}<p>${esc(txt)}</p><div class="ac"><a class="bt bt-p" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${svg('external-link')}Abrir em nova aba</a></div></div>`;}
